@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Footer } from '../components/layout/Footer';
 import { Header } from '../components/layout/Header';
-import { MobileTabBar } from '../components/layout/MobileTabBar';
 import { ContactSection } from '../components/sections/ContactSection';
 import { DownloadSection } from '../components/sections/DownloadSection';
 import { FeaturesSection } from '../components/sections/FeaturesSection';
@@ -15,7 +14,6 @@ import {
   HOW_IT_WORKS_STEPS,
   INITIAL_SENT_COUNT,
   INSTALL_STEPS,
-  MOBILE_TAB_ITEMS,
   PREVIEW_INTERVAL_MS,
   PREVIEW_RECIPIENTS,
   RECIPIENT_FEATURES,
@@ -86,13 +84,6 @@ export function HomePage() {
         onDownloadClick={handleDownloadClick}
       />
 
-      <MobileTabBar
-        items={MOBILE_TAB_ITEMS}
-        activeHref={activeHref}
-        onNavigate={selectSection}
-        downloadHref={downloadHref}
-        onDownloadClick={handleDownloadClick}
-      />
     </>
   );
 }

@@ -1,4 +1,5 @@
-import type { MouseEvent } from 'react';
+import { Menu, X } from 'lucide-react';
+import { type MouseEvent, useEffect, useRef, useState } from 'react';
 import type { NavItem } from '../../types/site';
 import { DownloadIcon, LogoIcon } from '../icons/SiteIcons';
 
@@ -19,16 +20,59 @@ export function Header({
   downloadHref,
   onDownloadClick,
 }: HeaderProps) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        headerRef.current &&
+        event.target instanceof Node &&
+        !headerRef.current.contains(event.target)
+      ) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+
+    const mediaQuery = window.matchMedia('(min-width: 820px)');
+    const handleBreakpoint = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    mediaQuery.addEventListener('change', handleBreakpoint);
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+      mediaQuery.removeEventListener('change', handleBreakpoint);
+    };
+  }, [isMenuOpen]);
+
   const handleNavClick = (
     event: MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
     event.preventDefault();
+    setIsMenuOpen(false);
     onNavigate(href);
   };
 
   return (
-    <header className="top" id="home">
+    <header className="top" id="home" ref={headerRef}>
       <div className="wrap bar">
         <a
           className="brand"
@@ -58,11 +102,60 @@ export function Header({
           })}
         </nav>
 
-        <a className="dl" href={downloadHref} onClick={onDownloadClick}>
-          <DownloadIcon />
-          Download
-        </a>
+        <div className="top-actions">
+          <a
+            className="dl"
+            href={downloadHref}
+            onClick={() => {
+              setIsMenuOpen(false);
+              onDownloadClick();
+            }}
+          >
+            <DownloadIcon />
+            Download
+          </a>
+
+          <button
+            ref={toggleRef}
+            type="button"
+            className="menu-toggle"
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-nav-menu"
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            {isMenuOpen ? (
+              <X size={22} aria-hidden="true" />
+            ) : (
+              <Menu size={22} aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
+
+      <nav
+        id="mobile-nav-menu"
+        className={`mobile-menu${isMenuOpen ? ' open' : ''}`}
+        aria-label="Mobile navigation"
+        aria-hidden={!isMenuOpen}
+      >
+        <div className="wrap mobile-menu-list">
+          {navItems.map((item) => {
+            const isActive = activeHref === item.href;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                tabIndex={isMenuOpen ? undefined : -1}
+                aria-current={isActive ? 'location' : undefined}
+                onClick={(event) => handleNavClick(event, item.href)}
+              >
+                <span className="mobile-link-label">{item.label}</span>
+              </a>
+            );
+          })}
+        </div>
+      </nav>
     </header>
   );
 }

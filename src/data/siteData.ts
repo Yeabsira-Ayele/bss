@@ -40,17 +40,6 @@ export const DESKTOP_NAV_ITEMS: NavItem[] = [
   },
 ];
 
-export const MOBILE_TAB_ITEMS: NavItem[] = [
-  ...DESKTOP_NAV_ITEMS,
-  {
-    label: 'Download',
-    mobileLabel: 'Download',
-    href: '#download',
-    icon: 'download',
-    isMain: true,
-  },
-];
-
 export const HERO_BUBBLES: HeroBubble[] = [
   { id: 'b1', text: 'ሰላም! 👋' },
   { id: 'b2', text: '✓ Delivered to list' },
