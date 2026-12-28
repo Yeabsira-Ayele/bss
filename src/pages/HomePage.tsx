@@ -8,7 +8,6 @@ import { HeroSection } from '../components/sections/HeroSection';
 import { HowItWorksSection } from '../components/sections/HowItWorksSection';
 import {
   APP_FACTS,
-  CONTACT_CHANNELS,
   DESKTOP_NAV_ITEMS,
   HERO_BUBBLES,
   HOW_IT_WORKS_STEPS,
@@ -74,15 +73,7 @@ export function HomePage() {
         </div>
       </main>
 
-      <Footer
-        appName={SITE_CONFIG.appName}
-        developerName={SITE_CONFIG.developerName}
-        location={SITE_CONFIG.location}
-        navItems={DESKTOP_NAV_ITEMS}
-        channels={CONTACT_CHANNELS}
-        downloadHref={downloadHref}
-        onDownloadClick={handleDownloadClick}
-      />
+      <Footer appName={SITE_CONFIG.appName} />
 
     </>
   );

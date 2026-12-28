@@ -970,97 +970,28 @@ section {
 /* Footer */
 .site-footer {
   margin-top: 56px;
-  padding: 40px 0 calc(28px + env(safe-area-inset-bottom, 0px));
+  padding: 24px 0 calc(24px + env(safe-area-inset-bottom, 0px));
   background:
-    radial-gradient(circle at 88% 0%, #1d6fe8 0%, transparent 45%),
-    linear-gradient(165deg, #05122c 0%, #08286a 100%);
-  color: #dcebff;
+    radial-gradient(circle at 88% 0%, rgba(29, 111, 232, 0.28) 0%, transparent 45%),
+    linear-gradient(180deg, #071b40 0%, #05122c 100%);
+  color: #a9bee4;
   font-size: 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.footer-grid {
-  display: grid;
-  gap: 28px;
-}
-
-.footer-brand .brand {
-  color: #fff;
-  font-weight: 800;
-  font-size: 17px;
-  width: fit-content;
-}
-
-.footer-tagline {
-  margin-top: 12px;
-  max-width: 34ch;
-  color: #bbd6ff;
-  line-height: 1.55;
-}
-
-.footer-loc {
+.footer-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-top: 14px;
-  font-weight: 700;
-  color: #eaf2ff;
+  justify-content: center;
+  gap: 8px 18px;
+  text-align: center;
+  line-height: 1.5;
 }
 
-.footer-loc svg,
-.footer-contacts svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  flex: none;
-}
-
-.footer-col h3 {
-  color: #fff;
-  font-size: 15px;
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.footer-col ul {
-  list-style: none;
+.footer-copy {
   margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-}
-
-.footer-col a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #dcebff;
-  text-decoration: none;
-  transition: color 0.2s;
-  overflow-wrap: anywhere;
-}
-
-.footer-col a:hover {
-  color: #fff;
-}
-
-.footer-contacts svg {
-  color: #8fd3ff;
-}
-
-.footer-bottom {
-  margin-top: 32px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
   color: #a9bee4;
-  font-size: 13px;
 }
 
 /* Desktop Breakpoint */
@@ -1187,18 +1118,7 @@ section {
   }
 
   .site-footer {
-    padding: 48px 0 32px;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1.4fr 0.7fr 1.1fr;
-    gap: 40px;
-  }
-
-  .footer-bottom {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+    padding: 26px 0;
   }
 }
 
