@@ -1,0 +1,165 @@
+import type {
+  ContactChannel,
+  FeatureItem,
+  HeroBubble,
+  HowItWorksStep,
+  InstallStep,
+  NavItem,
+  PreviewRecipient,
+  SiteConfig,
+} from '../types/site';
+
+// Fill in apkUrl before putting the site online.
+export const SITE_CONFIG: SiteConfig = {
+  appName: 'SMS Sender',
+  developerName: 'Yeabsira Ayele',
+  apkUrl: '', // e.g. "sms-sender.apk" or a full https link
+  contactEmail: 'yeabsiraayele42@gmail.com',
+  location: 'Addis Ababa, Ethiopia',
+};
+
+export const DESKTOP_NAV_ITEMS: NavItem[] = [
+  { label: 'Home', mobileLabel: 'Home', href: '#home', icon: 'home' },
+  {
+    label: 'Features',
+    mobileLabel: 'Features',
+    href: '#features',
+    icon: 'features',
+  },
+  {
+    label: 'How it works',
+    mobileLabel: 'How it works',
+    href: '#how',
+    icon: 'how',
+  },
+  {
+    label: 'Contact us',
+    mobileLabel: 'Contact',
+    href: '#contact',
+    icon: 'contact',
+  },
+];
+
+export const MOBILE_TAB_ITEMS: NavItem[] = [
+  ...DESKTOP_NAV_ITEMS,
+  {
+    label: 'Download',
+    mobileLabel: 'Download',
+    href: '#download',
+    icon: 'download',
+    isMain: true,
+  },
+];
+
+export const HERO_BUBBLES: HeroBubble[] = [
+  { id: 'b1', text: 'ሰላም! 👋' },
+  { id: 'b2', text: '✓ Delivered to list' },
+  { id: 'b3', text: 'Meeting on Sunday' },
+];
+
+export const INITIAL_SENT_COUNT = 2;
+export const PREVIEW_INTERVAL_MS = 1300;
+
+export const PREVIEW_RECIPIENTS: PreviewRecipient[] = [
+  { id: 'hana', name: 'ሃና በቀለ' },
+  { id: 'samuel', name: 'Samuel Girma' },
+  { id: 'meron', name: 'Meron Tadesse' },
+  { id: 'dawit', name: 'Dawit Alemu' },
+  { id: 'selam', name: 'Selam Kebede' },
+  { id: 'yonas', name: 'Yonas Haile' },
+];
+
+export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
+  {
+    stepNumber: 1,
+    title: 'Add people',
+    description:
+      'Import an Excel or CSV file, pick from your phone contacts, use a saved group or type a number.',
+  },
+  {
+    stepNumber: 2,
+    title: 'Write your message',
+    description:
+      'Type in English or Amharic. The app shows how many SMS parts it takes.',
+  },
+  {
+    stepNumber: 3,
+    title: 'Send and follow',
+    description:
+      'Messages go one by one, and you see who got it, who is waiting and what failed.',
+  },
+];
+
+export const APP_FACTS: string[] = [
+  'Your own SIM',
+  'No account',
+  'Works offline',
+  'Amharic supported',
+];
+
+export const INSTALL_STEPS: InstallStep[] = [
+  {
+    stepNumber: 1,
+    title: 'Download',
+    description: 'Get the APK file.',
+  },
+  {
+    stepNumber: 2,
+    title: 'Open',
+    description: 'Find the downloaded file.',
+  },
+  {
+    stepNumber: 3,
+    title: 'Allow',
+    description: 'Allow installation if Android asks.',
+  },
+  {
+    stepNumber: 4,
+    title: 'Install',
+    description: 'Install and open BSS.',
+  },
+];
+
+export const RECIPIENT_FEATURES: FeatureItem[] = [
+  {
+    id: 'contacts',
+    title: 'Phone Contacts',
+    description:
+      "Select recipients directly from your phone's contact list.",
+    tag: 'Device list',
+  },
+  {
+    id: 'import',
+    title: 'Import CSV & Excel',
+    description:
+      'Import multiple contacts from CSV and Excel files instead of adding them individually.',
+    tag: 'Spreadsheet',
+  },
+  {
+    id: 'manual',
+    title: 'Manual Contact Entry',
+    description:
+      'Add recipients manually by entering their names and phone numbers.',
+    tag: 'Quick add',
+  },
+  {
+    id: 'groups',
+    title: 'Contact Groups',
+    description:
+      'Create, organize, and save groups of contacts. Select an existing group whenever you want to send another message to the same recipients.',
+    tag: 'Reusable',
+  },
+  {
+    id: 'history',
+    title: 'Activity History',
+    description:
+      'Select and reuse recipients from previous SMS sending activities without having to add them again.',
+    tag: 'Past lists',
+  },
+];
+
+export const CONTACT_CHANNELS: ContactChannel[] = [
+  { id: 'email', label: 'Email', value: 'yeabsiraayele42@gmail.com' },
+  { id: 'phone', label: 'Phone', value: '0964804588' },
+  { id: 'telegram', label: 'Telegram', value: '@yabi0721' },
+];

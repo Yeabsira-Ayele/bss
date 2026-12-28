@@ -1,0 +1,6 @@
+{
+  "name": "SMS Sender website",
+  "description": "Mobile-first blue website for the SMS Sender Android app. Read how it works, download the APK, read about the developer and find contact details.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

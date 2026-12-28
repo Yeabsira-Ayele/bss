@@ -1,0 +1,305 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SMS Sender website</title>
+<meta name="claude:search" content="Mobile-first blue website for the SMS Sender Android app. Read how it works, download the APK, read about the developer and find contact details.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;700&display=swap">
+<style>
+/* layout: one column on phones with a centred download button in a bottom bar; two-column hero and centred top button on wide screens */
+:root{--bg:#EEF5FF;--card:#fff;--fg:#0B1F3F;--muted:#4F6489;--line:#CFE0FB;--blue:#1457C8;--navy:#071B3D;--tint:#DCEBFF;--on:#fff;--sans:'Plus Jakarta Sans','Noto Sans Ethiopic',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061329;--card:#0D2147;--fg:#EAF2FF;--muted:#A9BEE4;--line:#1F3A6D;--blue:#2B6FE0;--navy:#040E20;--tint:#163263;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#061329;--card:#0D2147;--fg:#EAF2FF;--muted:#A9BEE4;--line:#1F3A6D;--blue:#2B6FE0;--navy:#040E20;--tint:#163263;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);padding-bottom:104px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:26px;font-weight:800}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid #6FA8FF;outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{background:var(--navy);color:#fff}
+.bar{display:flex;align-items:center;gap:12px;min-height:64px;font-weight:800}
+.logo{width:40px;height:40px;border-radius:13px;background:#1457C8;display:flex;align-items:center;justify-content:center;flex:none}
+.desk{display:none}
+.hero{background:linear-gradient(170deg,var(--navy) 0%,#0B3A8F 60%,#1457C8 100%);color:#fff;text-align:center;border-radius:0 0 34px 34px}
+.hero .wrap{display:grid;gap:36px;padding-block:28px 44px}
+.hero h1{font-size:clamp(34px,9vw,54px);font-weight:800;letter-spacing:-.02em}
+.hero p{margin:14px auto 0;max-width:34ch;color:#DCEBFF}
+.dl{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 28px;border-radius:20px;border:0;background:var(--blue);color:#fff;font:800 18px var(--sans);text-decoration:none;cursor:pointer;width:100%;max-width:340px}
+.hero .dl,.cta .dl{background:#fff;color:#0B3A8F;box-shadow:0 14px 30px rgba(3,12,32,.35)}
+.hero .dl{margin-top:24px}
+.small{display:block;margin-top:10px;font-size:13px;color:#CFE0FB}
+.phone{width:100%;max-width:270px;margin:0 auto;border:8px solid #040E20;border-radius:38px;background:#EEF5FF;color:#0B1F3F;overflow:hidden;text-align:left;font-size:12px;box-shadow:0 24px 50px rgba(3,12,32,.45)}
+.ph{background:linear-gradient(160deg,#071B3D,#1457C8);color:#fff;padding:16px 16px 30px}
+.ph b{display:block;font-size:34px;line-height:1.1}
+.pc{margin:-18px 10px 12px;background:#fff;border-radius:16px;padding:6px 12px 12px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #E3EDFD;font-weight:700}
+.tag{font-size:10px;font-weight:800;border-radius:99px;padding:2px 8px;background:#DCEBFF;color:#0B3A8F;white-space:nowrap}
+.tag.s{background:#1457C8;color:#fff}
+.tag.q{background:#fff;border:1px solid #9FC2F7}
+.send{margin-top:12px;background:#1457C8;color:#fff;text-align:center;border-radius:12px;padding:10px;font-weight:800}
+section{padding-block:48px 0;scroll-margin-top:8px}
+.grid{display:grid;gap:14px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}
+.n{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p,.lead{color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.facts li{background:var(--tint);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:700}
+.cta{background:linear-gradient(150deg,#0B3A8F,#1457C8);color:#fff;border-radius:26px;padding:28px 20px;text-align:center;margin-top:20px}
+.cta ol{text-align:left;max-width:360px;margin:20px auto 0;padding-left:22px;color:#EAF2FF}
+.avatar{width:76px;height:76px;border-radius:50%;background:var(--tint);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin-bottom:12px}
+.line{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.line div{min-width:0;overflow-wrap:anywhere}
+.line small{display:block;color:var(--muted)}
+.copy{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--blue);background:transparent;color:var(--fg);font:700 14px var(--sans);cursor:pointer;flex:none}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:12px}
+input,textarea{display:block;width:100%;margin-top:4px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:16px var(--sans)}
+.note{margin-top:10px;font-size:14px;font-weight:700;min-height:1.6em}
+footer{padding-block:40px 8px;color:var(--muted);font-size:14px;text-align:center}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:#0E3C95;padding:6px max(4px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:52px;gap:3px;color:#fff;font-size:11px;font-weight:700;text-decoration:none;text-align:center}
+.tabs svg,.logo svg,.dl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tabs .main span{width:66px;height:66px;margin-top:-34px;border-radius:50%;background:#fff;color:#1457C8;border:5px solid var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(3,12,32,.35)}
+.tabs .main svg{width:28px;height:28px}
+@media (min-width:820px){
+ body{padding-bottom:0}
+ .tabs{display:none}
+ .bar{display:grid;grid-template-columns:1fr auto 1fr}
+ .desk{display:flex;gap:20px;justify-content:flex-end;font-size:14px}
+ .desk a{text-decoration:none;padding:10px 0}
+ .top .dl{min-height:44px;font-size:15px;width:auto}
+ .hero{text-align:left}
+ .hero .wrap{grid-template-columns:1.2fr .8fr;align-items:center;padding-block:56px 64px}
+ .hero p{margin-left:0}
+ .three{grid-template-columns:repeat(3,1fr)}
+ .two{grid-template-columns:1fr 1fr}
+}
+.brand{display:flex;align-items:center;gap:10px}
+.top .dl{display:none}
+@media (min-width:820px){.top .dl{display:inline-flex}}
+
+html,body{overflow-x:clip}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(5,18,44,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#05122C;z-index:40}
+.bar{display:flex;justify-content:space-between;min-height:68px}
+.brand{text-decoration:none}
+.top .dl{display:inline-flex;width:auto;min-height:44px;padding:0 18px;font-size:14px;border-radius:99px;background:#fff;color:#0B3A8F;box-shadow:0 0 24px rgba(96,165,255,.55)}
+.hero{position:relative;overflow:hidden;border-radius:0;background:radial-gradient(circle at 80% 30%,#1D6FE8 0%,transparent 45%),linear-gradient(165deg,#05122C 0%,#08286A 55%,#1457C8 100%)}
+.hero .wrap{position:relative;padding-block:44px 96px;gap:48px}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask:radial-gradient(ellipse at 50% 30%,#000,transparent 75%);mask:radial-gradient(ellipse at 50% 30%,#000,transparent 75%)}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 12s ease-in-out infinite alternate}
+.o1{width:280px;height:280px;background:#2F8BFF;top:-80px;left:-90px}
+.o2{width:320px;height:320px;background:#22C7FF;bottom:-60px;right:-120px;opacity:.35;animation-delay:-6s}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;margin-bottom:18px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#5CE1FF;box-shadow:0 0 0 4px rgba(92,225,255,.25);animation:pulse 2s infinite}
+.hero h1{font-size:clamp(42px,12vw,76px);line-height:1.05;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#8FD3FF,#fff,#8FD3FF);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.hero .dl.big{min-height:66px;border-radius:99px;font-size:19px;animation:glow 2.6s ease-in-out infinite}
+.stage{position:relative;max-width:340px;width:100%;margin:0 auto;perspective:1000px}
+.stage .phone{animation:float 6s ease-in-out infinite}
+.ph b{margin-bottom:8px}
+.prog{height:7px;border-radius:9px;background:rgba(255,255,255,.25)}
+.prog i{display:block;height:100%;width:33%;border-radius:9px;background:#8FD3FF;transition:width .5s}
+.bub{position:absolute;z-index:2;background:rgba(255,255,255,.95);color:#0B1F3F;border-radius:18px 18px 18px 4px;padding:9px 14px;font-size:13px;font-weight:800;box-shadow:0 14px 30px rgba(3,12,32,.35);animation:float 5s ease-in-out infinite;white-space:nowrap}
+.b1{top:-22px;left:0}.b2{top:44%;right:0;border-radius:18px 18px 4px 18px;animation-delay:-2s}.b3{bottom:14px;left:4px;animation-delay:-3.5s;background:#2F8BFF;color:#fff}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:56px;fill:var(--bg)}
+h2{font-size:clamp(28px,7vw,42px);letter-spacing:-.02em;text-align:center}
+.card{box-shadow:0 14px 34px rgba(11,58,143,.1);transition:transform .25s,box-shadow .25s}
+.three .card:hover{transform:translateY(-8px);box-shadow:0 24px 44px rgba(11,58,143,.22)}
+.three .card{border-top:4px solid var(--blue)}
+.n{width:48px;height:48px;border-radius:16px;font-size:20px;background:linear-gradient(135deg,#2F8BFF,#0B3A8F);box-shadow:0 10px 20px rgba(20,87,200,.35)}
+.facts{justify-content:center}
+#how .lead{text-align:center}
+.cta{position:relative;overflow:hidden;padding:44px 20px;background:radial-gradient(circle at 15% 0%,#2F8BFF,transparent 50%),linear-gradient(150deg,#05122C,#1457C8);box-shadow:0 30px 60px rgba(11,58,143,.35)}
+.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));grid-template-columns:repeat(4,1fr) 1.25fr;align-items:center;border-radius:99px;padding:8px;background:rgba(8,35,90,.94);backdrop-filter:blur(14px);box-shadow:0 14px 34px rgba(3,12,32,.4)}
+.tabs .main{background:#fff;color:#0B3A8F;border-radius:99px}
+@media (min-width:820px){
+ .tabs{display:none}
+ .bar{display:grid;grid-template-columns:1fr auto 1fr}
+ .top .dl{justify-self:end}
+ .desk{justify-content:center;gap:4px;background:rgba(255,255,255,.08);border-radius:99px;padding:4px}
+ .desk a{padding:8px 16px;border-radius:99px}
+ .desk a:hover{background:rgba(255,255,255,.16)}
+ .hero .wrap{padding-block:80px 130px}
+}
+.tabs .main span{width:auto;height:auto;margin:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit}
+.tabs .main svg{width:22px;height:22px}
+.tabs a{white-space:nowrap;font-size:10.5px}
+@keyframes float{50%{translate:0 -14px}}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.2)}}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(92,225,255,0)}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes glow{50%{box-shadow:0 0 44px rgba(143,211,255,.75)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.sub{text-align:center;margin-top:8px}
+.dev{padding:0;overflow:hidden;margin-top:24px}
+.devtop{background:radial-gradient(circle at 85% 0%,#2F8BFF,transparent 55%),linear-gradient(160deg,#05122C,#1457C8);color:#fff;text-align:center;padding:30px 20px}
+.dev .devtop p{color:#DCEBFF}
+.dev .avatar{width:92px;height:92px;margin:0 auto 14px;background:#fff;color:#1457C8;box-shadow:0 0 0 7px rgba(255,255,255,.18)}
+.dev h3{font-size:24px;margin:0}
+.role{font-weight:700}.where{font-size:14px}
+.devbody{padding:22px 20px;display:grid;gap:18px;align-content:center}
+.work{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line);display:grid;gap:14px}
+.work li{position:relative}
+.work li::before{content:"";position:absolute;left:-25px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.work small{display:block;color:var(--muted)}
+.skills{justify-content:flex-start;margin:0}
+.contact{display:grid;gap:16px;margin-top:24px}
+.reach{min-width:0;border-radius:26px;padding:24px 18px;color:#fff;background:radial-gradient(circle at 0% 100%,#2F8BFF,transparent 55%),linear-gradient(155deg,#05122C,#0B3A8F);box-shadow:0 20px 40px rgba(11,58,143,.28)}
+.reach h3,#form h3{font-size:20px;margin-bottom:14px}
+.reach .line{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.09);border-radius:18px;padding:12px;margin-bottom:10px;justify-content:flex-start}
+.reach .line div{flex:1;font-weight:700;font-size:14px}
+.reach .line small{color:#BBD6FF;font-weight:500}
+.ci{width:42px;height:42px;flex:none;border-radius:14px;background:#fff;color:#1457C8;display:flex;align-items:center;justify-content:center}
+.ci svg,.loc svg,.send-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.reach .copy{color:#fff;border-color:rgba(255,255,255,.45);padding:0 12px;font-size:13px}
+.loc{display:flex;gap:8px;align-items:center;margin-top:16px;font-weight:700;font-size:14px;color:#DCEBFF}
+#form{padding:24px 20px;border-radius:26px}
+#form input,#form textarea{border-width:1.5px;border-radius:14px;padding:14px}
+#form .send-btn{max-width:none;border-radius:99px;background:linear-gradient(135deg,#2F8BFF,#0B3A8F);box-shadow:0 12px 24px rgba(20,87,200,.35)}
+@media (min-width:820px){.dev{display:grid;grid-template-columns:.8fr 1.2fr}.devtop{display:flex;flex-direction:column;justify-content:center}.devbody{padding:30px}.contact{grid-template-columns:.95fr 1.05fr;align-items:stretch}.reach,#form{padding:30px}}
+</style>
+
+<header class="top" id="home"><div class="wrap bar">
+<a class="brand" href="#home"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>SMS Sender</a>
+<nav class="desk" aria-label="Sections"><a href="#home">Home</a><a href="#how">How it works</a><a href="#about">Developer</a><a href="#contact">Contact us</a></nav>
+<a class="dl" href="#download" data-dl><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download</a>
+</div></header>
+
+<main>
+<div class="hero">
+<i class="orb o1"></i><i class="orb o2"></i><i class="grid-bg"></i>
+<div class="wrap">
+<div class="copyside">
+<span class="pill"><i></i>For Android · sends from your SIM</span>
+<h1>Write once.<br><em>Reach everyone.</em></h1>
+<p>Send one message to your whole list, one person at a time. No account and no internet needed.</p>
+<a class="dl big" href="#download" data-dl><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download the app</a>
+<span class="small">Android APK</span>
+</div>
+<div class="stage">
+<span class="bub b1" aria-hidden="true">ሰላም! 👋</span><span class="bub b2" aria-hidden="true">✓ Delivered to list</span><span class="bub b3" aria-hidden="true">Meeting on Sunday</span>
+<div class="phone" role="img" aria-label="Animated example of the app sending a message to a list of people">
+<div class="ph">Sending<b><span id="count">2</span> of 6</b><div class="prog"><i id="prog"></i></div></div>
+<div class="pc" id="list">
+<div class="row">ሃና በቀለ<span class="tag">✓ Sent</span></div>
+<div class="row">Samuel Girma<span class="tag">✓ Sent</span></div>
+<div class="row">Meron Tadesse<span class="tag s">Sending</span></div>
+<div class="row">Dawit Alemu<span class="tag q">Queued</span></div>
+<div class="row">Selam Kebede<span class="tag q">Queued</span></div>
+<div class="row">Yonas Haile<span class="tag q">Queued</span></div>
+</div></div>
+</div>
+</div>
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 90 480 0 720 24s480 70 720 8v48H0z"/></svg>
+</div>
+<div class="wrap">
+<section id="how">
+<h2>How it works</h2>
+<div class="grid three">
+<div class="card"><div class="n">1</div><h3>Add people</h3><p>Import an Excel or CSV file, pick from your phone contacts, use a saved group or type a number.</p></div>
+<div class="card"><div class="n">2</div><h3>Write your message</h3><p>Type in English or Amharic. The app shows how many SMS parts it takes.</p></div>
+<div class="card"><div class="n">3</div><h3>Send and follow</h3><p>Messages go one by one, and you see who got it, who is waiting and what failed.</p></div>
+</div>
+<ul class="facts"><li>Your own SIM</li><li>No account</li><li>Works offline</li><li>Amharic supported</li></ul>
+<p class="lead" style="margin-top:12px">Your mobile operator charges for each SMS as usual.</p>
+</section>
+
+<section id="download">
+<div class="cta">
+<h2>Download SMS Sender</h2>
+<p style="margin:8px 0 20px">Install the APK on your Android phone.</p>
+<a class="dl" href="#download" data-dl><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download APK</a>
+<p class="note" id="dlnote" role="status"></p>
+<ol><li>Tap Download APK.</li><li>Open the downloaded file.</li><li>If Android asks, allow installing from your browser.</li><li>Open the app and allow SMS when asked.</li></ol>
+</div>
+</section>
+
+<section id="about">
+<h2>About the developer</h2>
+<div class="card dev">
+<div class="devtop"><div class="avatar" aria-hidden="true">YA</div>
+<h3>Yeabsira Ayele</h3>
+<p class="role">Full-stack developer</p>
+<p class="where">Addis Ababa, Ethiopia</p></div>
+<div class="devbody">
+<p>I'm a Software Engineering student (BSc) at Addis Ababa University and a full-stack developer, with an interest in AI engineering.</p>
+<ul class="work">
+<li><b>Premir Technology Ethiopia</b><small>Where I work now</small></li>
+<li><b>Yai p.l.c</b><small>Full-stack development intern, 2026</small></li>
+<li><b>Addis Ababa University</b><small>BSc in Software Engineering</small></li>
+</ul>
+<ul class="facts skills"><li>React</li><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>Tailwind CSS</li><li>Zustand</li><li>Zod</li></ul>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact us</h2>
+<p class="lead sub">Questions, problems or ideas about the app? Send a message.</p>
+<div class="contact">
+<div class="reach">
+<h3>Reach me directly</h3>
+<div class="line"><i class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></i><div><small>Email</small><span>[your email]</span></div><button class="copy" type="button">Copy</button></div>
+<div class="line"><i class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><div><small>Phone</small><span>[your phone number]</span></div><button class="copy" type="button">Copy</button></div>
+<div class="line"><i class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4zM9 13l12-9"/></svg></i><div><small>Telegram</small><span>[your Telegram username]</span></div><button class="copy" type="button">Copy</button></div>
+<p class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg>Addis Ababa, Ethiopia</p>
+<p class="note" id="copynote" role="status"></p>
+</div>
+<form class="card" id="form">
+<h3>Send a message</h3>
+<label for="name">Your name<input id="name" required autocomplete="name" placeholder="Your name"></label>
+<label for="msg">Message<textarea id="msg" rows="5" required placeholder="How can I help?"></textarea></label>
+<button class="dl send-btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l7 3 3 7zM10 14l11-10"/></svg>Open in email app</button>
+<p class="note" id="formnote" role="status"></p>
+</form>
+</div>
+</section>
+<footer>SMS Sender for Android</footer>
+</div>
+</main>
+
+<nav class="tabs" aria-label="Main">
+<a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg>Home</a>
+<a href="#how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>How it works</a>
+
+<a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Developer</a>
+<a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Contact</a>
+<a class="main" href="#download" data-dl><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></span>Download</a>
+</nav>
+
+<script>
+// Fill these in before putting the site online.
+const APK_URL = "";   // e.g. "sms-sender.apk" (same folder) or a full https link
+const EMAIL = "";     // where contact messages should go
+const $ = id => document.getElementById(id);
+const tags = [...document.querySelectorAll('#list .tag')];
+let done = 2;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+  done = done >= 6 ? 0 : done + 1;
+  tags.forEach((t, i) => {
+    t.className = 'tag' + (i < done ? '' : i === done ? ' s' : ' q');
+    t.textContent = i < done ? '✓ Sent' : i === done ? 'Sending' : 'Queued';
+  });
+  $('count').textContent = done;
+  $('prog').style.width = done / 6 * 100 + '%';
+}, 1300);
+if (APK_URL) document.querySelectorAll('[data-dl]').forEach(a => a.href = APK_URL);
+else document.querySelectorAll('[data-dl]').forEach(a => a.addEventListener('click', () => $('dlnote').textContent = 'The download link has not been added yet.'));
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
+  const el = b.parentNode.querySelector('span');
+  const fail = () => { getSelection().selectAllChildren(el); $('copynote').textContent = 'Text selected. Copy it from your phone menu.'; };
+  navigator.clipboard ? navigator.clipboard.writeText(el.textContent).then(() => $('copynote').textContent = 'Copied', fail) : fail();
+}));
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!EMAIL) { $('formnote').textContent = 'The contact email has not been added yet.'; return; }
+  location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('SMS Sender: ' + $('name').value) + '&body=' + encodeURIComponent($('msg').value);
+  $('formnote').textContent = 'If your email app did not open, write to ' + EMAIL + '.';
+});
+</script>
+
+</body></html>
