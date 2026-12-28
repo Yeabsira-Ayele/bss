@@ -33,7 +33,7 @@ export const DESKTOP_NAV_ITEMS: NavItem[] = [
     icon: 'how',
   },
   {
-    label: 'Contact us',
+    label: 'Contact',
     mobileLabel: 'Contact',
     href: '#contact',
     icon: 'contact',

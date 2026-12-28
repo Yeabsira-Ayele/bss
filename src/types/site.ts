@@ -1,6 +1,6 @@
 export type NavIconKey = 'home' | 'features' | 'how' | 'contact' | 'download';
 
-export type ContactIconKey = 'email' | 'phone' | 'telegram';
+export type ContactIconKey = 'email' | 'phone' | 'telegram' | 'x';
 
 export type RecipientFeatureIconKey =
   | 'contacts'
@@ -60,4 +60,5 @@ export interface ContactChannel {
   id: ContactIconKey;
   label: string;
   value: string;
+  href?: string;
 }

@@ -23,6 +23,8 @@ function getChannelHref(channel: ContactChannel): string {
       return `tel:${channel.value}`;
     case 'telegram':
       return `https://t.me/${channel.value.replace(/^@/, '')}`;
+    case 'x':
+      return `https://x.com/${channel.value.replace(/^@/, '')}`;
   }
 }
 

@@ -21,6 +21,7 @@ import {
   RECIPIENT_FEATURES,
   SITE_CONFIG,
 } from '../data/siteData';
+import { useActiveSection } from '../hooks/useActiveSection';
 import {
   resolveDownloadAction,
   resolveDownloadHref,
@@ -28,6 +29,7 @@ import {
 
 export function HomePage() {
   const [downloadNotice, setDownloadNotice] = useState<string>('');
+  const { activeHref, selectSection } = useActiveSection(DESKTOP_NAV_ITEMS);
   const downloadHref = resolveDownloadHref(SITE_CONFIG.apkUrl);
 
   const handleDownloadClick = () => {
@@ -42,6 +44,8 @@ export function HomePage() {
       <Header
         appName={SITE_CONFIG.appName}
         navItems={DESKTOP_NAV_ITEMS}
+        activeHref={activeHref}
+        onNavigate={selectSection}
         downloadHref={downloadHref}
         onDownloadClick={handleDownloadClick}
       />
@@ -68,11 +72,7 @@ export function HomePage() {
             onDownloadClick={handleDownloadClick}
           />
 
-          <ContactSection
-            channels={CONTACT_CHANNELS}
-            location={SITE_CONFIG.location}
-            contactEmail={SITE_CONFIG.contactEmail}
-          />
+          <ContactSection contactEmail={SITE_CONFIG.contactEmail} />
         </div>
       </main>
 
@@ -88,6 +88,8 @@ export function HomePage() {
 
       <MobileTabBar
         items={MOBILE_TAB_ITEMS}
+        activeHref={activeHref}
+        onNavigate={selectSection}
         downloadHref={downloadHref}
         onDownloadClick={handleDownloadClick}
       />
