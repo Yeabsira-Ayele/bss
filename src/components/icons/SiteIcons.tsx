@@ -3,9 +3,12 @@ import type { ContactIconKey } from '../../types/site';
 
 export function LogoIcon() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
-    </svg>
+    <img
+      src="/assets/aistudio/image_b66ee0ff.png"
+      alt=""
+      aria-hidden="true"
+      className="logo-img"
+    />
   );
 }
 

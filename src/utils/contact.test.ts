@@ -32,7 +32,7 @@ test('resolveDownloadAction reports missing notice when apkUrl is unconfigured',
 test('buildMailtoUrl encodes subject and body properly', () => {
   assert.equal(
     buildMailtoUrl('dev@example.com', 'Hana Bekele', 'Hello & welcome!'),
-    'mailto:dev@example.com?subject=SMS%20Sender%3A%20Hana%20Bekele&body=Hello%20%26%20welcome!',
+    'mailto:dev@example.com?subject=OneSend%3A%20Hana%20Bekele&body=Hello%20%26%20welcome!',
   );
 });
 
@@ -49,7 +49,7 @@ test('resolveContactSubmission handles missing and configured emails', () => {
   );
   assert.equal(
     configured.mailtoUrl,
-    'mailto:dev@example.com?subject=SMS%20Sender%3A%20Hana&body=Need%20help',
+    'mailto:dev@example.com?subject=OneSend%3A%20Hana&body=Need%20help',
   );
   assert.equal(
     configured.notice,

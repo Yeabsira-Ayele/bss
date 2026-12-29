@@ -40,7 +40,7 @@ export function buildMailtoUrl(
   senderName: string,
   message: string,
 ): string {
-  const subject = encodeURIComponent(`SMS Sender: ${senderName}`);
+  const subject = encodeURIComponent(`OneSend: ${senderName}`);
   const body = encodeURIComponent(message);
   return `mailto:${email.trim()}?subject=${subject}&body=${body}`;
 }

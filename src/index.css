@@ -252,16 +252,29 @@ a {
 }
 
 .logo {
+  position: relative;
   width: 40px;
   height: 40px;
   border-radius: 13px;
-  background: var(--blue);
+  background: #1a6fe0;
   color: var(--on);
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   flex: none;
   transition: background-color 0.25s ease;
+}
+
+.logo-img {
+  position: absolute;
+  left: -35.35%;
+  top: -10.1%;
+  width: 167.68%;
+  max-width: none;
+  height: 116.16%;
+  pointer-events: none;
+  user-select: none;
 }
 
 .desk {

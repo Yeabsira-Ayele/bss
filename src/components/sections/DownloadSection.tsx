@@ -17,7 +17,7 @@ export function DownloadSection({
   return (
     <section id="download">
       <div className="cta">
-        <h2>Download SMS Sender</h2>
+        <h2>Download OneSend</h2>
         <p className="cta-lead">Install the APK on your Android phone.</p>
         <a className="dl" href={downloadHref} onClick={onDownloadClick}>
           <DownloadIcon />

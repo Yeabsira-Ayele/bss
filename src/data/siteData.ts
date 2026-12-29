@@ -11,7 +11,7 @@ import type {
 
 // Fill in apkUrl before putting the site online.
 export const SITE_CONFIG: SiteConfig = {
-  appName: 'SMS Sender',
+  appName: 'OneSend',
   developerName: 'Yeabsira Ayele',
   apkUrl: '', // e.g. "sms-sender.apk" or a full https link
   contactEmail: 'yeabsiraayele42@gmail.com',
@@ -102,7 +102,7 @@ export const INSTALL_STEPS: InstallStep[] = [
   {
     stepNumber: 4,
     title: 'Install',
-    description: 'Install and open BSS.',
+    description: 'Install and open OneSend.',
   },
 ];
 

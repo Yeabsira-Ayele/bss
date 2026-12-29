@@ -28,7 +28,7 @@ export function PrivacyPage({
       crossLinkLabel="Terms of Use"
       onNavigate={onNavigate}
     >
-      <li>The SMS Sender app needs no account and has no internet permission.</li>
+      <li>The OneSend app needs no account and has no internet permission.</li>
       <li>
         Contacts you add, messages, groups and history are stored on your phone.
         We don&apos;t receive them.
