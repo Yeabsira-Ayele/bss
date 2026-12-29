@@ -804,31 +804,32 @@ section {
   height: 48px;
   border-radius: 16px;
   font-size: 20px;
-  background: linear-gradient(135deg, #5d86c2, #466fa9);
-  box-shadow: 0 4px 12px rgba(49, 86, 148, 0.16);
-  color: rgba(255, 255, 255, 0.92);
+  background: var(--header-bg);
+  border: 1px solid var(--header-border);
+  box-shadow: 0 2px 6px rgba(11, 31, 63, 0.04);
+  color: #1d4ed8;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 12px;
   transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
     color 0.25s ease,
     box-shadow 0.25s ease;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .n {
-    background: linear-gradient(135deg, #2f8bff, #0b3a8f);
-    box-shadow: 0 10px 20px rgba(20, 87, 200, 0.35);
-    color: #fff;
+    box-shadow: 0 2px 8px rgba(2, 8, 22, 0.3);
+    color: #60a5fa;
   }
 }
 
 :root[data-theme='dark'] .n {
-  background: linear-gradient(135deg, #2f8bff, #0b3a8f);
-  box-shadow: 0 10px 20px rgba(20, 87, 200, 0.35);
-  color: #fff;
+  box-shadow: 0 2px 8px rgba(2, 8, 22, 0.3);
+  color: #60a5fa;
 }
 
 .card h3 {
@@ -907,14 +908,17 @@ section {
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #5d86c2, #466fa9);
-  color: rgba(255, 255, 255, 0.92);
+  background: var(--header-bg);
+  border: 1px solid var(--header-border);
+  color: #1d4ed8;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(49, 86, 148, 0.16);
+  box-shadow: 0 2px 6px rgba(11, 31, 63, 0.04);
   flex: none;
   transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
     color 0.25s ease,
     box-shadow 0.25s ease;
 }
@@ -943,9 +947,8 @@ section {
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .feat-icon {
-    background: linear-gradient(135deg, #2f8bff, #0b3a8f);
-    color: #fff;
-    box-shadow: 0 8px 18px rgba(20, 87, 200, 0.26);
+    color: #60a5fa;
+    box-shadow: 0 2px 8px rgba(2, 8, 22, 0.3);
   }
 
   :root:not([data-theme='light']) .feat-tag {
@@ -954,9 +957,8 @@ section {
 }
 
 :root[data-theme='dark'] .feat-icon {
-  background: linear-gradient(135deg, #2f8bff, #0b3a8f);
-  color: #fff;
-  box-shadow: 0 8px 18px rgba(20, 87, 200, 0.26);
+  color: #60a5fa;
+  box-shadow: 0 2px 8px rgba(2, 8, 22, 0.3);
 }
 
 :root[data-theme='dark'] .feat-tag {
