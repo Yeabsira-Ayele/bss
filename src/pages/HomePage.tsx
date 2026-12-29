@@ -7,6 +7,7 @@ import { FeaturesSection } from '../components/sections/FeaturesSection';
 import { HeroSection } from '../components/sections/HeroSection';
 import { HowItWorksSection } from '../components/sections/HowItWorksSection';
 import {
+  CONTACT_CHANNELS,
   DESKTOP_NAV_ITEMS,
   HERO_BUBBLES,
   HOW_IT_WORKS_STEPS,
@@ -22,8 +23,13 @@ import {
   resolveDownloadAction,
   resolveDownloadHref,
 } from '../utils/contact';
+import type { AppRoute } from '../utils/routing';
 
-export function HomePage() {
+interface HomePageProps {
+  onNavigateRoute: (path: AppRoute, hash?: string) => void;
+}
+
+export function HomePage({ onNavigateRoute }: HomePageProps) {
   const [downloadNotice, setDownloadNotice] = useState<string>('');
   const { activeHref, selectSection } = useActiveSection(DESKTOP_NAV_ITEMS);
   const downloadHref = resolveDownloadHref(SITE_CONFIG.apkUrl);
@@ -68,11 +74,18 @@ export function HomePage() {
             onDownloadClick={handleDownloadClick}
           />
 
-          <ContactSection contactEmail={SITE_CONFIG.contactEmail} />
+          <ContactSection
+            contactEmail={SITE_CONFIG.contactEmail}
+            channels={CONTACT_CHANNELS}
+          />
         </div>
       </main>
 
-      <Footer appName={SITE_CONFIG.appName} />
+      <Footer
+        appName={SITE_CONFIG.appName}
+        currentRoute="/"
+        onNavigate={(path) => onNavigateRoute(path)}
+      />
 
     </>
   );

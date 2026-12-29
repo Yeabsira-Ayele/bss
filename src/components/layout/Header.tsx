@@ -9,7 +9,7 @@ interface HeaderProps {
   activeHref: string;
   onNavigate: (href: string) => void;
   downloadHref: string;
-  onDownloadClick: () => void;
+  onDownloadClick: (event?: MouseEvent<HTMLAnchorElement>) => void;
 }
 
 export function Header({
@@ -106,9 +106,9 @@ export function Header({
           <a
             className="dl"
             href={downloadHref}
-            onClick={() => {
+            onClick={(event) => {
               setIsMenuOpen(false);
-              onDownloadClick();
+              onDownloadClick(event);
             }}
           >
             <DownloadIcon />

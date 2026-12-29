@@ -193,7 +193,28 @@ export const RECIPIENT_FEATURES: FeatureItem[] = [
 ];
 
 export const CONTACT_CHANNELS: ContactChannel[] = [
-  { id: 'email', label: 'Email', value: 'yeabsiraayele42@gmail.com' },
-  { id: 'phone', label: 'Phone', value: '0964804588' },
-  { id: 'telegram', label: 'Telegram', value: '@yabi0721' },
+  {
+    id: 'telegram',
+    label: 'Telegram',
+    value: '@yabi0721',
+    href: 'https://t.me/yabi0721',
+  },
+  {
+    id: 'x',
+    label: 'X',
+    value: '@YeabAyele',
+    href: 'https://x.com/YeabAyele',
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    value: 'Yeabsira Ayele',
+    href: 'https://www.linkedin.com/in/yeabsira-ayele-509a84377',
+  },
+  {
+    id: 'email',
+    label: 'Email',
+    value: 'yeabsiraayele42@gmail.com',
+    href: 'mailto:yeabsiraayele42@gmail.com',
+  },
 ];

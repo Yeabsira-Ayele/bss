@@ -1,6 +1,6 @@
 export type NavIconKey = 'home' | 'features' | 'how' | 'contact' | 'download';
 
-export type ContactIconKey = 'email' | 'phone' | 'telegram' | 'x';
+export type ContactIconKey = 'email' | 'phone' | 'telegram' | 'x' | 'linkedin';
 
 export type RecipientFeatureIconKey =
   | 'contacts'

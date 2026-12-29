@@ -1,12 +1,14 @@
 import { type FormEvent, useState } from 'react';
+import type { ContactChannel } from '../../types/site';
 import { resolveContactSubmission } from '../../utils/contact';
-import { SendIcon } from '../icons/SiteIcons';
+import { ContactChannelIcon, SendIcon } from '../icons/SiteIcons';
 
 interface ContactSectionProps {
   contactEmail: string;
+  channels: ContactChannel[];
 }
 
-export function ContactSection({ contactEmail }: ContactSectionProps) {
+export function ContactSection({ contactEmail, channels }: ContactSectionProps) {
   const [formNotice, setFormNotice] = useState<string>('');
   const [senderName, setSenderName] = useState<string>('');
   const [message, setMessage] = useState<string>('');
@@ -67,6 +69,26 @@ export function ContactSection({ contactEmail }: ContactSectionProps) {
             {formNotice}
           </p>
         </form>
+
+        <nav className="social-row" aria-label="Social contact links">
+          {channels.map((channel) => {
+            const href = channel.href ?? `mailto:${channel.value}`;
+            const isExternal = /^https?:\/\//i.test(href);
+            return (
+              <a
+                key={channel.id}
+                href={href}
+                className="social-btn"
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'noopener noreferrer' : undefined}
+                aria-label={`${channel.label}: ${channel.value}`}
+              >
+                <ContactChannelIcon type={channel.id} />
+                <span>{channel.label}</span>
+              </a>
+            );
+          })}
+        </nav>
       </div>
     </section>
   );
