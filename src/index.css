@@ -637,24 +637,6 @@ section {
   color: var(--muted);
 }
 
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 16px;
-  padding: 0;
-  list-style: none;
-}
-
-.facts li {
-  background: var(--tint);
-  border-radius: 99px;
-  padding: 6px 14px;
-  font-size: 14px;
-  font-weight: 700;
-}
-
 #how .lead {
   text-align: center;
 }
@@ -756,10 +738,6 @@ section {
   .recipient-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
-  }
-
-  .feature-card:nth-child(5) {
-    grid-column: 1 / -1;
   }
 }
 
@@ -1092,21 +1070,9 @@ section {
   }
 
   .recipient-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
     margin-top: 32px;
-  }
-
-  .feature-card {
-    grid-column: span 2;
-  }
-
-  .feature-card:nth-child(4) {
-    grid-column: 1 / span 3;
-  }
-
-  .feature-card:nth-child(5) {
-    grid-column: 4 / span 3;
   }
 
   .cta {

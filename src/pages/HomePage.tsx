@@ -7,7 +7,6 @@ import { FeaturesSection } from '../components/sections/FeaturesSection';
 import { HeroSection } from '../components/sections/HeroSection';
 import { HowItWorksSection } from '../components/sections/HowItWorksSection';
 import {
-  APP_FACTS,
   DESKTOP_NAV_ITEMS,
   HERO_BUBBLES,
   HOW_IT_WORKS_STEPS,
@@ -60,7 +59,7 @@ export function HomePage() {
         <div className="wrap">
           <FeaturesSection recipientFeatures={RECIPIENT_FEATURES} />
 
-          <HowItWorksSection steps={HOW_IT_WORKS_STEPS} facts={APP_FACTS} />
+          <HowItWorksSection steps={HOW_IT_WORKS_STEPS} />
 
           <DownloadSection
             downloadHref={downloadHref}

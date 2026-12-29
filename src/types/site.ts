@@ -7,7 +7,14 @@ export type RecipientFeatureIconKey =
   | 'import'
   | 'manual'
   | 'groups'
-  | 'history';
+  | 'history'
+  | 'personal'
+  | 'progress'
+  | 'control'
+  | 'sim'
+  | 'limit'
+  | 'privacy'
+  | 'offline';
 
 export interface SiteConfig {
   appName: string;

@@ -1,9 +1,16 @@
 import {
+  Activity,
   BookUser,
+  CardSim,
+  CirclePause,
   FileSpreadsheet,
+  Gauge,
   History,
+  MessageSquareText,
+  ShieldCheck,
   UserPlus,
   Users,
+  WifiOff,
 } from 'lucide-react';
 import type { FeatureItem, RecipientFeatureIconKey } from '../../types/site';
 
@@ -25,6 +32,20 @@ function RecipientFeatureIcon({ type }: { type: RecipientFeatureIconKey }) {
       return <Users {...iconProps} />;
     case 'history':
       return <History {...iconProps} />;
+    case 'personal':
+      return <MessageSquareText {...iconProps} />;
+    case 'progress':
+      return <Activity {...iconProps} />;
+    case 'control':
+      return <CirclePause {...iconProps} />;
+    case 'sim':
+      return <CardSim {...iconProps} />;
+    case 'limit':
+      return <Gauge {...iconProps} />;
+    case 'privacy':
+      return <ShieldCheck {...iconProps} />;
+    case 'offline':
+      return <WifiOff {...iconProps} />;
   }
 }
 

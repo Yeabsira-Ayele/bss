@@ -63,7 +63,7 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
     stepNumber: 1,
     title: 'Add people',
     description:
-      'Import an Excel or CSV file, pick from your phone contacts, use a saved group or type a number.',
+      'Import an Excel or CSV file, pick phone contacts, use a saved group, reuse people from past sends or type a number.',
   },
   {
     stepNumber: 2,
@@ -75,16 +75,10 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
     stepNumber: 3,
     title: 'Send and follow',
     description:
-      'Messages go one by one, and you see who got it, who is waiting and what failed.',
+      'Messages go one by one from your SIM, and you see what was sent, what is waiting and what failed.',
   },
 ];
 
-export const APP_FACTS: string[] = [
-  'Your own SIM',
-  'No account',
-  'Works offline',
-  'Amharic supported',
-];
 
 export const INSTALL_STEPS: InstallStep[] = [
   {
@@ -145,6 +139,57 @@ export const RECIPIENT_FEATURES: FeatureItem[] = [
       'Select and reuse recipients from previous SMS sending activities without having to add them again.',
     tag: 'Past lists',
   },
+ 
+  {
+    id: 'personal',
+    title: 'Personal Messages',
+    description:
+      "Write one message in Amharic or English and include each recipient's name.",
+    tag: '{name}',
+  },
+  {
+    id: 'progress',
+    title: 'Live Progress',
+    description:
+      'Follow your send and see which messages were sent, failed or cancelled.',
+    tag: 'Status tracking',
+  },
+  {
+    id: 'control',
+    title: 'Pause, Cancel & Retry',
+    description:
+      'Pause, resume or cancel a send, and retry messages that failed.',
+    tag: 'Full control',
+  },
+  {
+    id: 'sim',
+    title: 'Dual SIM Support',
+    description:
+      'Choose which SIM sends your messages on phones with two SIM cards.',
+    tag: 'Your number',
+  },
+  {
+    id: 'limit',
+    title: 'Daily Limit',
+    description:
+      'Set a daily SMS limit and a pause between messages for more careful sending.',
+    tag: 'Paced sending',
+  },
+  {
+    id: 'privacy',
+    title: 'Private by Design',
+    description:
+      'No account needed. Your contacts and history are stored on your phone.',
+    tag: 'On your phone',
+  },
+    {
+    id: 'offline',
+    title: 'Works Without Internet',
+    description:
+      'No Wi-Fi or mobile data needed. SMS is sent through your mobile network using your SIM.',
+    tag: 'No data needed',
+  },
+
 ];
 
 export const CONTACT_CHANNELS: ContactChannel[] = [

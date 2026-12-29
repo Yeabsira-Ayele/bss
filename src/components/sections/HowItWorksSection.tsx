@@ -2,10 +2,9 @@ import type { HowItWorksStep } from '../../types/site';
 
 interface HowItWorksSectionProps {
   steps: HowItWorksStep[];
-  facts: string[];
 }
 
-export function HowItWorksSection({ steps, facts }: HowItWorksSectionProps) {
+export function HowItWorksSection({ steps }: HowItWorksSectionProps) {
   return (
     <section id="how">
       <h2>How it works</h2>
@@ -19,12 +18,6 @@ export function HowItWorksSection({ steps, facts }: HowItWorksSectionProps) {
           </div>
         ))}
       </div>
-
-      <ul className="facts">
-        {facts.map((fact) => (
-          <li key={fact}>{fact}</li>
-        ))}
-      </ul>
 
       <p className="lead how-note">
         Your mobile operator charges for each SMS as usual.
