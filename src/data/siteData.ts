@@ -42,7 +42,7 @@ export const DESKTOP_NAV_ITEMS: NavItem[] = [
 
 export const HERO_BUBBLES: HeroBubble[] = [
   { id: 'b1', text: 'ሰላም! 👋' },
-  { id: 'b2', text: '✓ Delivered to list' },
+  { id: 'b2', text: '✓ Delivered ' },
   { id: 'b3', text: 'Meeting on Sunday' },
 ];
 
@@ -50,12 +50,15 @@ export const INITIAL_SENT_COUNT = 2;
 export const PREVIEW_INTERVAL_MS = 1300;
 
 export const PREVIEW_RECIPIENTS: PreviewRecipient[] = [
+  
   { id: 'hana', name: 'ሃና በቀለ' },
-  { id: 'samuel', name: 'Samuel Girma' },
+  { id: 'gemechu', name: 'Gammachuu Beekumaa' },
+  { id: 'bereket', name: 'በረኸት ገብረመድህን' },
+  { id: 'matiwos', name: 'Maatiwoos Manaa' },
+  { id: 'amina', name: 'Aamina Cabdi' },
   { id: 'meron', name: 'Meron Tadesse' },
-  { id: 'dawit', name: 'Dawit Alemu' },
-  { id: 'selam', name: 'Selam Kebede' },
-  { id: 'yonas', name: 'Yonas Haile' },
+  { id: 'farah', name: 'Faarax Maxamed' },
+
 ];
 
 export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
@@ -200,16 +203,16 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
     href: 'https://t.me/yabi0721',
   },
   {
-    id: 'x',
-    label: 'X',
-    value: '@YeabAyele',
-    href: 'https://x.com/YeabAyele',
-  },
-  {
     id: 'linkedin',
     label: 'LinkedIn',
     value: 'Yeabsira Ayele',
     href: 'https://www.linkedin.com/in/yeabsira-ayele-509a84377',
+  },
+  {
+    id: 'x',
+    label: 'X (Twitter)',
+    value: '@YeabAyele',
+    href: 'https://x.com/YeabAyele',
   },
   {
     id: 'email',

@@ -83,10 +83,7 @@ export function HomePage({
             onDownloadClick={handleDownloadClick}
           />
 
-          <ContactSection
-            contactEmail={SITE_CONFIG.contactEmail}
-            channels={CONTACT_CHANNELS}
-          />
+          <ContactSection channels={CONTACT_CHANNELS} />
         </div>
       </main>
 

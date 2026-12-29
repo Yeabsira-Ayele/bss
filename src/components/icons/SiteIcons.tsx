@@ -1,3 +1,4 @@
+import { Linkedin, Mail, Phone, Send, Twitter } from 'lucide-react';
 import type { ContactIconKey } from '../../types/site';
 
 export function LogoIcon() {
@@ -46,36 +47,22 @@ export function SendIcon() {
 }
 
 export function ContactChannelIcon({ type }: { type: ContactIconKey }) {
+  const iconProps = {
+    size: 28,
+    strokeWidth: 1.9,
+    'aria-hidden': true as const,
+  };
+
   switch (type) {
     case 'email':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 6h18v12H3zM3 7l9 7 9-7" />
-        </svg>
-      );
+      return <Mail {...iconProps} />;
     case 'phone':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 4h4l2 5-2.500 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
-        </svg>
-      );
+      return <Phone {...iconProps} />;
     case 'telegram':
-      return (
-        <svg className="fill-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M21.94 4.34a1 1 0 0 0-1.06-.2L2.6 11.2a1 1 0 0 0 .06 1.88l4.74 1.58 1.82 5.46a1 1 0 0 0 1.66.4l2.74-2.6 4.74 3.49a1 1 0 0 0 1.57-.6l2.8-15.46a1 1 0 0 0-.79-1.01zm-4.18 3.85-7.45 6.72-.3 3.12-1.2-3.6 8.95-6.24z" />
-        </svg>
-      );
+      return <Send {...iconProps} />;
     case 'x':
-      return (
-        <svg className="fill-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-        </svg>
-      );
+      return <Twitter {...iconProps} />;
     case 'linkedin':
-      return (
-        <svg className="fill-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-2.5 14v-5.3c0-1.8-.95-2.65-2.22-2.65-1.02 0-1.48.56-1.74.96V9.25H10v7.75h2.54v-3.84c0-.2.02-.4.08-.55.16-.4.54-.82 1.16-.82.82 0 1.15.63 1.15 1.54V17H16.5zM6.9 8.2a1.48 1.48 0 1 0 0-2.96 1.48 1.48 0 0 0 0 2.96zM8.16 17V9.25H5.63V17h2.53z" />
-        </svg>
-      );
+      return <Linkedin {...iconProps} />;
   }
 }
