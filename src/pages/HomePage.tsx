@@ -24,12 +24,19 @@ import {
   resolveDownloadHref,
 } from '../utils/contact';
 import type { AppRoute } from '../utils/routing';
+import type { ThemeMode } from '../utils/theme';
 
 interface HomePageProps {
   onNavigateRoute: (path: AppRoute, hash?: string) => void;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
 }
 
-export function HomePage({ onNavigateRoute }: HomePageProps) {
+export function HomePage({
+  onNavigateRoute,
+  theme,
+  onToggleTheme,
+}: HomePageProps) {
   const [downloadNotice, setDownloadNotice] = useState<string>('');
   const { activeHref, selectSection } = useActiveSection(DESKTOP_NAV_ITEMS);
   const downloadHref = resolveDownloadHref(SITE_CONFIG.apkUrl);
@@ -50,6 +57,8 @@ export function HomePage({ onNavigateRoute }: HomePageProps) {
         onNavigate={selectSection}
         downloadHref={downloadHref}
         onDownloadClick={handleDownloadClick}
+        theme={theme}
+        onToggleTheme={onToggleTheme}
       />
 
       <main>

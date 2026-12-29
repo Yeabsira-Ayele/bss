@@ -2,6 +2,7 @@ import { type MouseEvent, useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { DESKTOP_NAV_ITEMS, SITE_CONFIG } from './data/siteData';
+import { useTheme } from './hooks/useTheme';
 import { HomePage } from './pages/HomePage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { TermsPage } from './pages/TermsPage';
@@ -16,6 +17,7 @@ import {
 const LEGAL_LAST_UPDATED = 'December 29, 2026';
 
 export default function App() {
+  const { theme, toggleTheme } = useTheme();
   const [route, setRoute] = useState<AppRoute>(() =>
     resolveRoute(window.location.pathname),
   );
@@ -59,7 +61,13 @@ export default function App() {
   }, []);
 
   if (route === '/') {
-    return <HomePage onNavigateRoute={navigate} />;
+    return (
+      <HomePage
+        onNavigateRoute={navigate}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+    );
   }
 
   const downloadHref = resolveDownloadHref(SITE_CONFIG.apkUrl);
@@ -79,6 +87,8 @@ export default function App() {
         onNavigate={(href) => navigate('/', href === '#home' ? undefined : href)}
         downloadHref={downloadHref.startsWith('#') ? `/${downloadHref}` : downloadHref}
         onDownloadClick={handleSubpageDownloadClick}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       {route === '/privacy' ? (

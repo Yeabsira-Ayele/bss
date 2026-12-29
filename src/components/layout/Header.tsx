@@ -1,6 +1,7 @@
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { type MouseEvent, useEffect, useRef, useState } from 'react';
 import type { NavItem } from '../../types/site';
+import type { ThemeMode } from '../../utils/theme';
 import { DownloadIcon, LogoIcon } from '../icons/SiteIcons';
 
 interface HeaderProps {
@@ -10,6 +11,8 @@ interface HeaderProps {
   onNavigate: (href: string) => void;
   downloadHref: string;
   onDownloadClick: (event?: MouseEvent<HTMLAnchorElement>) => void;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
 }
 
 export function Header({
@@ -19,6 +22,8 @@ export function Header({
   onNavigate,
   downloadHref,
   onDownloadClick,
+  theme,
+  onToggleTheme,
 }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
@@ -103,6 +108,33 @@ export function Header({
         </nav>
 
         <div className="top-actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            data-theme-mode={theme}
+            aria-label={
+              theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+            }
+            aria-pressed={theme === 'dark'}
+            title={
+              theme === 'dark' ? 'Dark mode (switch to light)' : 'Light mode (switch to dark)'
+            }
+            onClick={onToggleTheme}
+          >
+            <Sun
+              size={20}
+              strokeWidth={2}
+              className={`theme-icon theme-icon-sun${theme === 'light' ? ' is-active' : ''}`}
+              aria-hidden="true"
+            />
+            <Moon
+              size={19}
+              strokeWidth={2}
+              className={`theme-icon theme-icon-moon${theme === 'dark' ? ' is-active' : ''}`}
+              aria-hidden="true"
+            />
+          </button>
+
           <a
             className="dl"
             href={downloadHref}
