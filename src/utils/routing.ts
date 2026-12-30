@@ -1,4 +1,4 @@
-export type AppRoute = '/' | '/privacy' | '/terms';
+export type AppRoute = '/' | '/privacy' | '/terms' | '/download';
 
 export function normalizePathname(pathname: string): string {
   const trimmed = pathname.trim();
@@ -17,6 +17,9 @@ export function resolveRoute(pathname: string): AppRoute {
   if (normalized === '/terms') {
     return '/terms';
   }
+  if (normalized === '/download') {
+    return '/download';
+  }
   return '/';
 }
 
@@ -26,6 +29,8 @@ export function getPageTitle(route: AppRoute, appName: string): string {
       return `Privacy Policy — ${appName}`;
     case '/terms':
       return `Terms of Use — ${appName}`;
+    case '/download':
+      return `Download — ${appName}`;
     case '/':
       return `${appName} website`;
   }

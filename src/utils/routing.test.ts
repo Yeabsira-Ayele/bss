@@ -20,6 +20,8 @@ test('resolveRoute maps /privacy, /terms, and falls back to /', () => {
   assert.equal(resolveRoute('/PRIVACY/'), '/privacy');
   assert.equal(resolveRoute('/terms'), '/terms');
   assert.equal(resolveRoute('/terms/'), '/terms');
+  assert.equal(resolveRoute('/download'), '/download');
+  assert.equal(resolveRoute('/DOWNLOAD/'), '/download');
   assert.equal(resolveRoute('/unknown'), '/');
 });
 
@@ -33,6 +35,7 @@ test('getPageTitle returns accurate page titles', () => {
     getPageTitle('/terms', 'SMS Sender'),
     'Terms of Use — SMS Sender',
   );
+  assert.equal(getPageTitle('/download', 'OneSend'), 'Download — OneSend');
 });
 
 test('isSameTabNavigationClick respects modifier keys and non-primary clicks', () => {

@@ -2,7 +2,9 @@ import { type MouseEvent, useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { DESKTOP_NAV_ITEMS, SITE_CONFIG } from './data/siteData';
+import { useReleaseInfo } from './hooks/useReleaseInfo';
 import { useTheme } from './hooks/useTheme';
+import { DownloadPage } from './pages/DownloadPage';
 import { HomePage } from './pages/HomePage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { TermsPage } from './pages/TermsPage';
@@ -18,9 +20,12 @@ const LEGAL_LAST_UPDATED = 'December 29, 2026';
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
+  const { state: releaseState, retry: retryRelease } = useReleaseInfo();
   const [route, setRoute] = useState<AppRoute>(() =>
     resolveRoute(window.location.pathname),
   );
+  const latestApkUrl =
+    releaseState.status === 'ready' ? releaseState.release.apkUrl : '';
 
   useEffect(() => {
     document.title = getPageTitle(route, SITE_CONFIG.appName);
@@ -66,15 +71,16 @@ export default function App() {
         onNavigateRoute={navigate}
         theme={theme}
         onToggleTheme={toggleTheme}
+        apkUrl={latestApkUrl}
       />
     );
   }
 
-  const downloadHref = resolveDownloadHref(SITE_CONFIG.apkUrl);
+  const downloadHref = resolveDownloadHref(latestApkUrl);
   const handleSubpageDownloadClick = (event?: MouseEvent<HTMLAnchorElement>) => {
     if (downloadHref.startsWith('#') && event && isSameTabNavigationClick(event)) {
       event.preventDefault();
-      navigate('/', downloadHref);
+      navigate('/download');
     }
   };
 
@@ -85,7 +91,7 @@ export default function App() {
         navItems={DESKTOP_NAV_ITEMS}
         activeHref=""
         onNavigate={(href) => navigate('/', href === '#home' ? undefined : href)}
-        downloadHref={downloadHref.startsWith('#') ? `/${downloadHref}` : downloadHref}
+        downloadHref={downloadHref.startsWith('#') ? '/download' : downloadHref}
         onDownloadClick={handleSubpageDownloadClick}
         theme={theme}
         onToggleTheme={toggleTheme}
@@ -98,10 +104,17 @@ export default function App() {
           lastUpdated={LEGAL_LAST_UPDATED}
           onNavigate={navigate}
         />
-      ) : (
+      ) : route === '/terms' ? (
         <TermsPage
           contactEmail={SITE_CONFIG.contactEmail}
           lastUpdated={LEGAL_LAST_UPDATED}
+          onNavigate={navigate}
+        />
+      ) : (
+        <DownloadPage
+          appName={SITE_CONFIG.appName}
+          releaseState={releaseState}
+          onRetry={retryRelease}
           onNavigate={navigate}
         />
       )}

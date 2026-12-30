@@ -30,19 +30,21 @@ interface HomePageProps {
   onNavigateRoute: (path: AppRoute, hash?: string) => void;
   theme: ThemeMode;
   onToggleTheme: () => void;
+  apkUrl?: string;
 }
 
 export function HomePage({
   onNavigateRoute,
   theme,
   onToggleTheme,
+  apkUrl = '',
 }: HomePageProps) {
   const [downloadNotice, setDownloadNotice] = useState<string>('');
   const { activeHref, selectSection } = useActiveSection(DESKTOP_NAV_ITEMS);
-  const downloadHref = resolveDownloadHref(SITE_CONFIG.apkUrl);
+  const downloadHref = resolveDownloadHref(apkUrl);
 
   const handleDownloadClick = () => {
-    const result = resolveDownloadAction(SITE_CONFIG.apkUrl);
+    const result = resolveDownloadAction(apkUrl);
     if (result.notice) {
       setDownloadNotice(result.notice);
     }
