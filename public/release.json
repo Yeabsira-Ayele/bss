@@ -1,10 +1,10 @@
 {
-  "versionCode": 12,
-  "versionName": "1.0",
-  "releasedAt": "2026-12-30",
+  "versionCode": 16,
+  "versionName": "1.1",
+  "releasedAt": "2026-12-31",
   "expiresAt": "2027-06-30",
-  "apkUrl": "https://github.com/Yeabsira-Ayele/bss/releases/download/v1.0/OneSend-v12.apk",
+  "apkUrl": "https://github.com/Yeabsira-Ayele/bss/releases/download/v1.1/OneSend-v16.apk",
   "size": "10.2 MB",
-  "sha256": "f3f496c09b9f4cb153a1c0e95d73d4314fab9fc319bd5de1734f08de93e2bab3",
-  "notes": "First release of OneSend."
+  "sha256": "4b26056019a96866651341995834efcfca579f96b2e49b72bd0dfacce9536e64",
+  "notes": "Second release."
 }
