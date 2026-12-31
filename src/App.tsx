@@ -16,7 +16,7 @@ import {
   resolveRoute,
 } from './utils/routing';
 
-const LEGAL_LAST_UPDATED = 'December 29, 2026';
+const LEGAL_LAST_UPDATED = 'December 31, 2026';
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();

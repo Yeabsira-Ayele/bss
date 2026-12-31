@@ -7,6 +7,7 @@ interface LegalPageLayoutProps {
   title: string;
   meta: ReactNode;
   children: ReactNode;
+  asList?: boolean;
   crossLinkHref: AppRoute;
   crossLinkLabel: string;
   onNavigate: (path: AppRoute, hash?: string) => void;
@@ -16,6 +17,7 @@ export function LegalPageLayout({
   title,
   meta,
   children,
+  asList = true,
   crossLinkHref,
   crossLinkLabel,
   onNavigate,
@@ -47,7 +49,7 @@ export function LegalPageLayout({
             <p className="legal-meta">{meta}</p>
           </header>
 
-          <ul className="legal-list">{children}</ul>
+          {asList ? <ul className="legal-list">{children}</ul> : children}
 
           <div className="legal-foot">
             <a

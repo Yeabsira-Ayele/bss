@@ -15,7 +15,7 @@ export function TermsPage({
   return (
     <LegalPageLayout
       title="Terms of Use"
-      meta={<>Last updated: {lastUpdated}.</>}
+      meta={<>Last updated: {lastUpdated}</>}
       crossLinkHref="/privacy"
       crossLinkLabel="Privacy Policy"
       onNavigate={onNavigate}
@@ -28,9 +28,13 @@ export function TermsPage({
         The app is in testing, may have bugs and may lose data. Keep your own
         copy of important lists.
       </li>
+      <li>
+        Each version stops sending six months after it is built. Install a newer
+        version to continue.
+      </li>
       <li>We may update these terms and will change the date above.</li>
       <li>
-        Contact: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+        Contact: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
       </li>
     </LegalPageLayout>
   );
