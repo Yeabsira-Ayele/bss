@@ -50,15 +50,13 @@ export const INITIAL_SENT_COUNT = 2;
 export const PREVIEW_INTERVAL_MS = 1300;
 
 export const PREVIEW_RECIPIENTS: PreviewRecipient[] = [
-  
-  { id: 'hana', name: 'ሃና በቀለ' },
-  { id: 'gemechu', name: 'Gammachuu Beekumaa' },
-  { id: 'bereket', name: 'በረኸት ገብረመድህን' },
-  { id: 'matiwos', name: 'Maatiwoos Manaa' },
-  { id: 'amina', name: 'Aamina Cabdi' },
-  { id: 'meron', name: 'Meron Tadesse' },
-  { id: 'farah', name: 'Faarax Maxamed' },
-
+  { id: 'james', name: 'James Anderson' },
+  { id: 'emily', name: 'Emily Johnson' },
+  { id: 'michael', name: 'Michael Williams' },
+  { id: 'sarah', name: 'Sarah Davis' },
+  { id: 'daniel', name: 'Daniel Miller' },
+  { id: 'olivia', name: 'Olivia Wilson' },
+  { id: 'david', name: 'David Thompson' },
 ];
 
 export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
