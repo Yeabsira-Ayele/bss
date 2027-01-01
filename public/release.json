@@ -5,6 +5,6 @@
   "expiresAt": "2027-06-30",
   "apkUrl": "https://github.com/Yeabsira-Ayele/bss/releases/download/v1.11/OneSend-v17.apk",
   "size": "10.3 MB",
-  "sha256": "eba8f85c3e7808c41af0bdb461c45fd721a2be1d70ff2ae61d4009767b251e9c",
+  "sha256": "68ffabd314bbfb489011b4abca1cd2b674de96e86fe154116afb48a9b3d534bf",
   "notes": "Fixes the expired version error."
 }
